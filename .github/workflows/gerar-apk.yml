@@ -1,4 +1,3 @@
-criar o apk fácil
 name: Gerar APK Trad do Futuro
 
 on:
@@ -27,18 +26,17 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Instalar plataformas Android
-        run: |
-          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36-ext1" "build-tools;36.0.0"
-          yes | sdkmanager --licenses
+      - name: Aceitar licenças do Android
+        run: yes | sdkmanager --licenses
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
+
+      - name: Dar permissão ao Gradle Wrapper
+        run: chmod +x ./gradlew
 
       - name: Gerar APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: ./gradlew --no-daemon :app:assembleDebug
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
