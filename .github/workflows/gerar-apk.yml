@@ -1,6 +1,6 @@
 name: Gerar APK Trad do Futuro
 
-on: 
+on:  
   workflow_dispatch: 
   push:
     branches:
